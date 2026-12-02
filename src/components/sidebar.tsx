@@ -1,11 +1,6 @@
 
 "use client";
 import { useEffect, useState } from "react";
-import Image from "next/image";
-import {
-  Cormorant_Garamond,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
 
 import {
   LayoutDashboard,
@@ -20,15 +15,6 @@ import {
   Sparkles,
 } from "lucide-react";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 type SidebarProps = {
   activeItem: string;
@@ -112,7 +98,7 @@ export default function Sidebar({
         aria-label={`Student navigation for ${studentName}`}
         aria-hidden={!isOpen}
         className={`
-          ${jakarta.className}
+          font-jakarta
           sidebar-gold-border
           fixed left-0 top-[80px] z-50
           flex h-[calc(100dvh-80px)]
@@ -161,8 +147,7 @@ export default function Sidebar({
             <div className="min-w-0">
 
               <h2
-                className={`${cormorant.className} whitespace-nowrap text-lg font-bold tracking-[0.1em] text-[#F7F1E5]`}
-              >
+                className="font-cormorant whitespace-nowrap text-lg font-bold tracking-[0.1em] text-[#F7F1E5]"              >
                 STUDENT PORTAL
               </h2>
 
@@ -381,7 +366,7 @@ export default function Sidebar({
           aria-label="Open sidebar"
           title="Open sidebar (Ctrl + B)"
           className={`
-            ${jakarta.className}
+            font-jakarta
             fixed left-3 top-[94px] z-[60]
             grid h-11 w-11 place-items-center
             rounded-2xl border border-[#C9A45C]/60
