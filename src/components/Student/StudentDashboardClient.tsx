@@ -212,7 +212,12 @@ export default function StudentDashboardClient({
 
       {/* SIDEBAR - PRESERVED */}
 
-      <Sidebar activeItem={tab} onNavigate={setTab} />
+      <Sidebar
+        activeItem={tab}
+        onNavigate={setTab}
+        courseCount={courses.length}
+        studentName="Anjali"
+      />
 
       {/* MAIN DASHBOARD CONTENT */}
 

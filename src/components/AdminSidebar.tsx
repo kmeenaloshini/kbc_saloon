@@ -16,8 +16,14 @@ import { navigation } from "./Navbar";
 import { api } from "@/lib/client";
 import MagneticHover from "./admin/MagneticHover";
 import { useAdminSession } from "./admin/AdminSession";
-
-export default function AdminSidebar() {
+type AdminSidebarProps = {
+  collapsed: boolean;
+  onCollapsedChange: (collapsed: boolean) => void;
+};
+export default function AdminSidebar({
+  collapsed,
+  onCollapsedChange,
+}: AdminSidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
   const admin = useAdminSession();
@@ -33,7 +39,7 @@ export default function AdminSidebar() {
     router.refresh();
   };
 
-  const [collapsed, setCollapsed] = useState(false);
+  
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
@@ -90,7 +96,7 @@ export default function AdminSidebar() {
 
           {/* Collapse Button */}
           <button
-            onClick={() => setCollapsed(!collapsed)}
+            onClick={() => onCollapsedChange(!collapsed)}
             className="hidden rounded-lg p-2 text-gray-400 transition-all duration-300 hover:bg-[#EFE8A8]/10 hover:text-[#FFF0A6] hover:shadow-[0_0_14px_rgba(255,215,75,0.45)] lg:block"
             aria-label="Collapse sidebar"
           >

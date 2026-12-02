@@ -33,6 +33,8 @@ const jakarta = Plus_Jakarta_Sans({
 type SidebarProps = {
   activeItem: string;
   onNavigate: (item: string) => void;
+  courseCount: number;
+  studentName: string;
 };
 
 const menuGroups = [
@@ -50,9 +52,23 @@ const menuGroups = [
 export default function Sidebar({
   activeItem,
   onNavigate,
+  courseCount,
+  studentName,
 }: SidebarProps) {
   const [search, setSearch] = useState("");
   const [isOpen, setIsOpen] = useState(true);
+
+  const menuGroups = [
+    {
+      title: "LEARNING SPACE",
+      items: [
+        { id: "dashboard", name: "Overview", icon: LayoutDashboard, count: 0 },
+        { id: "courses", name: "My Courses", icon: BookOpen, count: courseCount },
+        { id: "live", name: "Live Classes", icon: Radio, count: 2 },
+        { id: "rec", name: "Recordings", icon: PlayCircle, count: 0 },
+      ],
+    },
+  ];
 
   // CTRL + B KEYBOARD SHORTCUT
   useEffect(() => {
@@ -93,7 +109,7 @@ export default function Sidebar({
       {/* FIXED SIDEBAR */}
 
       <aside
-        aria-label="Student navigation"
+        aria-label={`Student navigation for ${studentName}`}
         aria-hidden={!isOpen}
         className={`
           ${jakarta.className}

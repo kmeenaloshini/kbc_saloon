@@ -235,7 +235,7 @@ export default function BeautyTransformationPath() {
         {/* Closing message */}
         <div className="mt-12 text-center">
           <p className="font-serif text-xl italic text-[#766342] md:text-2xl">
-            "Your talent is the beginning. Your confidence is the transformation."
+            &quot;Your talent is the beginning. Your confidence is the transformation.&quot;
           </p>
 
           <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.3em] text-[#B18A42]">

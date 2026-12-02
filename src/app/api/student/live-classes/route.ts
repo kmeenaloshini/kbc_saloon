@@ -19,12 +19,22 @@ export async function GET() {
       );
     }
 
-    if (user.role !== "student") {
-      return NextResponse.json(
-        { success: false, message: "Student access only." },
-        { status: 403 }
-      );
-    }
+    console.log("STUDENT LIVE CLASS AUTH CHECK:", {
+  role: user.role,
+  status: user.status,
+  userId: user.id,
+});
+
+  if (user.role !== "student") {
+    return NextResponse.json(
+      {
+        success: false,
+        message: "Student access only.",
+        debugRole: user.role,
+      },
+      { status: 403 }
+    );
+  }
 
     const now = Date.now();
     const currentDate = new Date(now);
