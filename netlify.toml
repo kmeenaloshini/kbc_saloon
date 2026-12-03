@@ -1,0 +1,6 @@
+
+[functions]
+  included_files = [
+    "src/generated/prisma/libquery_engine-rhel-openssl-3.0.x.so.node",
+    ".next/server/chunks/libquery_engine-rhel-openssl-3.0.x.so.node"
+  ]
