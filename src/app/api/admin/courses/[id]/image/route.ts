@@ -23,9 +23,12 @@ export async function PATCH(
     }
     const body = await request.json();
 
+    const cdnUrl = process.env.BUNNY_CDN_URL?.replace(/\/+$/, "");
+
     if (
+      !cdnUrl ||
       typeof body.imageUrl !== "string" ||
-      !body.imageUrl.startsWith("/uploads/courses/")
+      !body.imageUrl.startsWith(`${cdnUrl}/courses/`)
     ) {
       return NextResponse.json(
         { error: "A valid course image URL is required" },

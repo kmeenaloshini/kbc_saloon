@@ -1,6 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { mkdir, writeFile } from "fs/promises";
-import path from "path";
 import { randomUUID } from "crypto";
 import { HttpError } from "@/lib/api";
 import { requireUser } from "@/lib/auth";
@@ -23,9 +21,7 @@ function detectImageType(buffer: Buffer): string | null {
   // PNG
   if (
     buffer.length >= 8 &&
-    buffer.subarray(0, 8).equals(
-      Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
-    )
+    buffer.subarray(0, 8).toString("hex") === "89504e470d0a1a0a"
   ) {
     return "png";
   }
@@ -47,7 +43,17 @@ export async function POST(request: NextRequest) {
     await requireUser(true);
     const formData = await request.formData();
     const file = formData.get("file");
+    const zone = process.env.BUNNY_STORAGE_ZONE;
+    const password = process.env.BUNNY_STORAGE_PASSWORD;
+    const endpoint = process.env.BUNNY_STORAGE_ENDPOINT?.replace(/\/+$/, "");
+    const cdnUrl = process.env.BUNNY_CDN_URL?.replace(/\/+$/, "");
 
+    if (!zone || !password || !endpoint || !cdnUrl) {
+      return NextResponse.json(
+        { error: "Bunny Storage is not configured" },
+        { status: 500 }
+      );
+    }
     if (!(file instanceof File)) {
       return NextResponse.json(
         { error: "Please provide an image file using the 'file' field" },
@@ -81,21 +87,36 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const uploadDirectory = path.join(
-      process.cwd(),
-      "public",
-      "uploads",
-      "courses"
-    );
-
-    await mkdir(uploadDirectory, { recursive: true });
+    
 
     const fileName = `${randomUUID()}.${detectedType}`;
-    const filePath = path.join(uploadDirectory, fileName);
+    const storagePath = `courses/${fileName}`;
+    const uploadUrl = `${endpoint}/${encodeURIComponent(zone)}/${storagePath}`;
 
-    await writeFile(filePath, buffer);
+    const mimeType =
+      detectedType === "jpg" ? "image/jpeg" :
+      detectedType === "png" ? "image/png" : "image/webp";
 
-    const imageUrl = `/uploads/courses/${fileName}`;
+    const uploadResponse = await fetch(uploadUrl, {
+      method: "PUT",
+      headers: {
+        AccessKey: password,
+        "Content-Type": mimeType,
+      },
+      body: new Uint8Array(buffer),
+      cache: "no-store",
+    });
+
+    if (!uploadResponse.ok) {
+      console.error("Bunny upload failed:", await uploadResponse.text());
+
+      return NextResponse.json(
+        { error: "Image upload failed" },
+        { status: 502 }
+      );
+    }
+
+    const imageUrl = `${cdnUrl}/${storagePath}`;
 
     return NextResponse.json(
       {
