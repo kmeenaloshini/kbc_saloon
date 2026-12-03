@@ -3,7 +3,9 @@ module.exports = {
 
   experimental: {
     outputFileTracingIncludes: {
-      "/api/**/*": ["./src/generated/prisma/**/*"],
+      "/api/admin/courses": [
+        "./src/generated/prisma/**/*",
+      ],
     },
   },
 };
